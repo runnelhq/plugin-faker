@@ -43,9 +43,9 @@ apiVersion: runnel/v1
 name: people
 outputs:
   - name: COUNT
-    value: "{{ len(results.people.output.rows) }}"
+    value: "{{ len(results.people.output.records) }}"
   - name: FIRST
-    value: "{{ results.people.output.rows[0].firstName }} {{ results.people.output.rows[0].lastName }}, {{ results.people.output.rows[0].email }}"
+    value: "{{ results.people.output.records[0].firstName }} {{ results.people.output.records[0].lastName }}, {{ results.people.output.records[0].email }}"
 actions:
   - id: start
     type: core.start
@@ -78,8 +78,8 @@ transforms:
   - id: rows
     type: core.generate-rows
     with:
-      rows: "3"
-      rowNumberField: n
+      count: "3"
+      numberField: n
       fields:
         - { name: name, value: Ada Lovelace }
   - id: fill
@@ -104,7 +104,7 @@ apiVersion: runnel/v1
 name: pseudo
 outputs:
   - name: NAMES
-    value: "{{ join(map(results.pseudo.output.rows, .name), '|') }}"
+    value: "{{ join(map(results.pseudo.output.records, .name), '|') }}"
 actions:
   - id: start
     type: core.start
