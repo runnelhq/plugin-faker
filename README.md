@@ -10,7 +10,7 @@ Das Plugin gehört nicht in den Kern von Runnel, weil es in produktiven Umgebung
 |---|---|
 | Namensraum | `faker` |
 | Bausteine | Transforms `faker.rows` (Eingabe) und `faker.fill`, Action `faker.value` |
-| Runnel | ab S50b (Transforms mit `transform.init`) |
+| Runnel | ab S50b (Transforms mit `transform.init`), Dateinamen nach ADR 0032; die Datei `faker.plugin.yaml` verlangt `requires: ">=1.0"` |
 | Lizenz | MIT |
 
 ## Beispiel
@@ -18,7 +18,6 @@ Das Plugin gehört nicht in den Kern von Runnel, weil es in produktiven Umgebung
 ```yaml
 kind: Pipeline
 apiVersion: runnel/v1
-name: customers
 transforms:
   - id: fake
     type: faker.rows
@@ -190,7 +189,7 @@ Konfiguration auf jedem System dieselben Daten ergibt, auch wenn `rand` sich än
 
 1. Archiv für das System aus den [Releases](https://github.com/runnelhq/plugin-faker/releases) laden
    (`runnel-plugin-faker_<version>_windows_amd64.zip` oder `…_linux_amd64.zip`) und mit `SHA256SUMS` prüfen.
-2. In den Ordner `plugins/` des Projekts entpacken; es entsteht `plugins/faker/` mit `plugin.yaml`, Programm,
+2. In den Ordner `plugins/` des Projekts entpacken; es entsteht `plugins/faker/` mit `faker.plugin.yaml`, Programm,
    `LICENSE`, `README.md` und `THIRD_PARTY_NOTICES`.
 3. Freigeben:
 
@@ -202,7 +201,7 @@ Selbst bauen: `make dist` (Linux) bzw. `scripts/dist.sh x86_64-pc-windows-msvc` 
 
 ## Entwickeln
 
-Das Rust-SDK kommt als Git-Tag (`v0.2.0`, siehe `Cargo.toml`).
+Das Rust-SDK kommt als Git-Tag (`v0.3.0`, siehe `Cargo.toml`).
 
 | Zweck | Befehl |
 |---|---|
@@ -211,5 +210,5 @@ Das Rust-SDK kommt als Git-Tag (`v0.2.0`, siehe `Cargo.toml`).
 | Erwartete Datensätze neu schreiben, wenn sich die Erzeugung bewusst ändert | `make golden`, danach den Diff prüfen |
 | Lizenzen und Schwachstellen | `make deny` |
 | Benchmark | `make bench` |
-| Release-Archiv mit Lizenzhinweisen und `SHA256SUMS` | `make dist`; Release: Tag `v0.2.0` (Workflow `release.yml`, Windows auf eigenem Runner) |
+| Release-Archiv mit Lizenzhinweisen und `SHA256SUMS` | `make dist`; Release: Tag `v0.3.0` (Workflow `release.yml`, Windows auf eigenem Runner) |
 | Test gegen Runnel (Pipeline `faker.rows` → `core.to-result`) | `make runnel-test RUNNEL_BIN=../runnel/bin/runnel` |
