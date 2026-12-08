@@ -6,7 +6,7 @@
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
-name=$(sed -n 's/^name:[[:space:]]*//p' plugin.yaml)
+name=$(basename "$(ls ./*.plugin.yaml)" .plugin.yaml)
 targets=${TARGETS:-"x86_64-pc-windows-msvc x86_64-unknown-linux-gnu"}
 
 cat <<HEADER

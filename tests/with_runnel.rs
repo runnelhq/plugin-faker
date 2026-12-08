@@ -6,7 +6,7 @@ use runnel_plugin::testing::Project;
 #[test]
 fn with_runnel() {
     let Some(p) = Project::new(
-        concat!(env!("CARGO_MANIFEST_DIR"), "/plugin.yaml"),
+        concat!(env!("CARGO_MANIFEST_DIR"), "/faker.plugin.yaml"),
         env!("CARGO_BIN_EXE_faker"),
     ) else {
         return;
@@ -15,7 +15,6 @@ fn with_runnel() {
         "pipelines/people.pipeline.yaml",
         r#"kind: Pipeline
 apiVersion: runnel/v1
-name: people
 transforms:
   - id: fake
     type: faker.rows
@@ -40,7 +39,6 @@ links:
         "workflows/people.workflow.yaml",
         r#"kind: Workflow
 apiVersion: runnel/v1
-name: people
 outputs:
   - name: COUNT
     value: "{{ len(results.people.output.records) }}"
@@ -52,7 +50,7 @@ actions:
   - id: people
     type: core.run-pipeline
     with:
-      pipeline: pipelines/people.pipeline.yaml
+      pipeline: people
 links:
   - { from: start, to: people }
 "#,
@@ -73,7 +71,6 @@ links:
         "pipelines/pseudo.pipeline.yaml",
         r#"kind: Pipeline
 apiVersion: runnel/v1
-name: pseudo
 transforms:
   - id: rows
     type: core.generate-rows
@@ -101,7 +98,6 @@ links:
         "workflows/pseudo.workflow.yaml",
         r#"kind: Workflow
 apiVersion: runnel/v1
-name: pseudo
 outputs:
   - name: NAMES
     value: "{{ join(map(results.pseudo.output.records, .name), '|') }}"
@@ -111,7 +107,7 @@ actions:
   - id: pseudo
     type: core.run-pipeline
     with:
-      pipeline: pipelines/pseudo.pipeline.yaml
+      pipeline: pseudo
 links:
   - { from: start, to: pseudo }
 "#,
@@ -139,7 +135,6 @@ links:
         "workflows/value.workflow.yaml",
         r#"kind: Workflow
 apiVersion: runnel/v1
-name: value
 outputs:
   - name: IBAN
     value: "{{ results.iban.output }}"

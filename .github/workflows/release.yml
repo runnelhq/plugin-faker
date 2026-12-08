@@ -52,10 +52,10 @@ jobs:
             echo "::error::Tag $version already exists"
             exit 1
           fi
-          # The version in plugin.yaml must match the tag (a test checks src/lib.rs against plugin.yaml).
-          yaml_version="$(sed -n 's/^version:[[:space:]]*//p' plugin.yaml)"
+          # The version in faker.plugin.yaml must match the tag (a test checks src/lib.rs against it).
+          yaml_version="$(sed -n 's/^version:[[:space:]]*//p' faker.plugin.yaml)"
           if [[ "v$yaml_version" != "$version" ]]; then
-            echo "::error::plugin.yaml has version '$yaml_version', the release is '$version'"
+            echo "::error::faker.plugin.yaml has version '$yaml_version', the release is '$version'"
             exit 1
           fi
           # A release builds with a released SDK, not with a folder next to the repository.

@@ -364,10 +364,10 @@ fn references() {
 
 #[test]
 fn version_matches_plugin_yaml() {
-    let yaml = include_str!("../plugin.yaml");
+    let yaml = include_str!("../faker.plugin.yaml");
     assert!(
         yaml.lines().any(|l| l == format!("version: {}", faker::VERSION)),
-        "plugin.yaml has another version than {}",
+        "faker.plugin.yaml has another version than {}",
         faker::VERSION
     );
 }
