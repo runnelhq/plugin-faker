@@ -5,7 +5,7 @@
 - **Dateinamen nach ADR 0032 von Runnel:** Die Beschreibung des Plugins heißt `faker.plugin.yaml` (ohne Feld `name`)
   und verlangt `requires: ">=1.0"`; das Archiv enthält `faker/faker.plugin.yaml`. Ältere Runnel-Versionen erkennen
   das Plugin nicht mehr. Beispiele ohne `name`, Aufrufe von Pipelines über den Namen (`pipeline: people`).
-- Rust-SDK `v0.3.0`.
+- Rust-SDK `v0.3.0`; `serde_json` 1.0.157 (RUSTSEC-2026-0649, RUSTSEC-2026-0650, RUSTSEC-2026-0659).
 
 ## v0.2.0 (unveröffentlicht)
 
