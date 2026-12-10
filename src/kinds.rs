@@ -592,10 +592,10 @@ impl Compiled {
                 };
                 s(format!("{local}{number}@{}", r.pick(domains)))
             }
-            Gen::Phone => s(fill(
-                r.pick(if loc == Locale::De { de::PHONE } else { en::PHONE }),
-                &mut r,
-            )),
+            Gen::Phone => {
+                let format = *r.pick::<&str>(if loc == Locale::De { de::PHONE } else { en::PHONE });
+                s(fill(format, &mut r))
+            }
             Gen::Street => s(match loc {
                 Locale::De => format!("{}{}", r.pick(de::STREET), r.pick(de::STREET_SUFFIX)),
                 Locale::En => format!("{} {}", r.pick(EN::NAME_LAST_NAME), r.pick(EN::ADDRESS_STREET_SUFFIX)),

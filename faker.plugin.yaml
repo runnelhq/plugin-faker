@@ -1,7 +1,7 @@
 kind: Plugin
 apiVersion: runnel/v1
 requires: ">=1.0"
-version: 0.3.0
+version: 0.3.1
 description: Generates test data and pseudonymizes real data
 namespace: faker
 executable:
