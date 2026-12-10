@@ -201,7 +201,7 @@ Selbst bauen: `make dist` (Linux) bzw. `scripts/dist.sh x86_64-pc-windows-msvc` 
 
 ## Entwickeln
 
-Das Rust-SDK kommt als Git-Tag (`v0.3.0`, siehe `Cargo.toml`).
+Das Rust-SDK kommt als Git-Tag (`v0.3.1`, siehe `Cargo.toml`).
 
 | Zweck | Befehl |
 |---|---|
@@ -210,5 +210,5 @@ Das Rust-SDK kommt als Git-Tag (`v0.3.0`, siehe `Cargo.toml`).
 | Erwartete Datensätze neu schreiben, wenn sich die Erzeugung bewusst ändert | `make golden`, danach den Diff prüfen |
 | Lizenzen und Schwachstellen | `make deny` |
 | Benchmark | `make bench` |
-| Release-Archiv mit Lizenzhinweisen und `SHA256SUMS` | `make dist`; Release: Tag `v0.3.0` (Workflow `release.yml`, Windows auf eigenem Runner) |
+| Release-Archiv mit Lizenzhinweisen und `SHA256SUMS` | `make dist`; Release: Tag `v0.3.1` (Workflow `release.yml`, Windows auf eigenem Runner) |
 | Test gegen Runnel (Pipeline `faker.rows` → `core.to-result`) | `make runnel-test RUNNEL_BIN=../runnel/bin/runnel` |

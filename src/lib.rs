@@ -13,7 +13,7 @@ pub mod value;
 use runnel_plugin::Plugin;
 
 /// Must match version in faker.plugin.yaml (a test checks it).
-pub const VERSION: &str = "0.3.0";
+pub const VERSION: &str = "0.3.1";
 
 /// The plugin with its transforms and action; main serves it, the tests call it directly.
 pub fn plugin() -> Plugin {

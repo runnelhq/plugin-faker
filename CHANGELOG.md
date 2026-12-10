@@ -1,5 +1,13 @@
 # Änderungen
 
+## v0.3.1 (unveröffentlicht)
+
+- **Behoben:** `serde` 1.0.230 statt 1.0.229, die auf crates.io zurückgezogen wurde (yanked); `cargo deny` schlug
+  deshalb fehl. Rust-SDK `v0.3.1`.
+- **Rust ab 1.88** statt 1.87 (wie das SDK). Mit älteren Versionen als der festgelegten Toolchain baute schon v0.3.0
+  nicht: Die Art `phone` brauchte eine Typableitung, die erst neuere Compiler können; jetzt mit ausdrücklichem Typ,
+  dieselben Daten. Die CI prüft die Mindestversion und baut mit `--locked`.
+
 ## v0.3.0 (unveröffentlicht)
 
 - **Dateinamen nach ADR 0032 von Runnel:** Die Beschreibung des Plugins heißt `faker.plugin.yaml` (ohne Feld `name`)
