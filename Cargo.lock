@@ -117,8 +117,8 @@ checksum = "63b8176103e19a2643978565ca18b50549f6101881c443590420e4dc998a3c69"
 
 [[package]]
 name = "runnel-plugin"
-version = "0.3.1"
-source = "git+https://github.com/runnelhq/sdk-rust?tag=v0.3.1#af35d3cd9716b3940802fdbd2477bd56a741c057"
+version = "0.4.0"
+source = "git+https://github.com/runnelhq/sdk-rust?tag=v0.4.0#c84334d12d06c0dc7fdfd17bacc611147b688c8f"
 dependencies = [
  "runnel-plugin-derive",
  "serde",
@@ -127,8 +127,8 @@ dependencies = [
 
 [[package]]
 name = "runnel-plugin-derive"
-version = "0.3.1"
-source = "git+https://github.com/runnelhq/sdk-rust?tag=v0.3.1#af35d3cd9716b3940802fdbd2477bd56a741c057"
+version = "0.4.0"
+source = "git+https://github.com/runnelhq/sdk-rust?tag=v0.4.0#c84334d12d06c0dc7fdfd17bacc611147b688c8f"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -137,7 +137,7 @@ dependencies = [
 
 [[package]]
 name = "runnel-plugin-faker"
-version = "0.3.1"
+version = "0.4.0"
 dependencies = [
  "fake",
  "runnel-plugin",

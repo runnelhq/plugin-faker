@@ -155,6 +155,28 @@ links:
     assert_eq!(code, 0, "{out}");
     assert!(out.contains(r#"output IBAN = "DE"#), "{out}");
 
+    // Tests of Runnel run the plugin without a mock (external: false), and a seed from a
+    // variable is no missing seed.
+    p.write_file(
+        "tests/value.test.yaml",
+        r#"kind: Test
+apiVersion: runnel/v1
+workflow: value
+params:
+  SEED: "5"
+expect:
+  status: success
+"#,
+    );
+    let (out, code) = p.runnel(&["test", &p.dir.to_string_lossy()]);
+    assert_eq!(code, 0, "{out}");
+    let path = p.dir.join("pipelines").join("pseudo.pipeline.yaml");
+    let yaml = std::fs::read_to_string(&path).unwrap();
+    std::fs::write(&path, yaml.replace("seed: 99", "seed: ${env:PSEUDONYM_SEED}")).unwrap();
+    let (out, _) = p.validate();
+    assert!(!out.contains("without seed"), "{out}");
+    std::fs::write(&path, yaml).unwrap();
+
     // The references reach the catalog of the editor (GET /api/v1/catalog of runnel serve).
     let catalog = catalog_of(&p);
     for (list, typ) in [
