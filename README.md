@@ -144,7 +144,15 @@ Zufall. Für Tests, die nichts überweisen oder melden, reicht das; echte System
 `runnel validate` und der Editor kennen die Felder mit ihren Typen (z. B. `birthDate` als `date`, `decimal` als
 `decimal`), sodass folgende Schritte geprüft werden können. Fehler stehen am Feld der Konfiguration, z. B.
 `fields[1].min: min (5) is greater than max (1)` oder `fields[0].kind: unknown kind "nonsense"`. Werte, die noch
-Variablen sind (`${…}`), prüft `init` nicht; steht eine Variable in `kind`, ist das Schema hinter `faker.rows` offen.
+Variablen sind (`${…}`), prüft `init` nicht, auch nicht die Werte, die nur mit ihnen zusammen geprüft werden können
+(`min` mit `max`); die übrigen Felder und Optionen prüft es weiter. Steht eine Variable in `kind`, ist das Schema
+hinter dem Schritt offen.
+
+### Tests (`kind: Test`)
+
+Die Bausteine lesen und ändern nichts außerhalb des Laufs (`external: false`, ADR 0033 von Runnel). In `runnel test`
+laufen sie deshalb ohne Mock und ohne `allowExternal`. Für feste Erwartungen einen `seed` setzen, bei `birthDate`
+zusätzlich `to`.
 
 ### Grenzen und Strom
 
@@ -201,7 +209,7 @@ Selbst bauen: `make dist` (Linux) bzw. `scripts/dist.sh x86_64-pc-windows-msvc` 
 
 ## Entwickeln
 
-Das Rust-SDK kommt als Git-Tag (`v0.3.1`, siehe `Cargo.toml`).
+Das Rust-SDK kommt als Git-Tag (`v0.4.0`, siehe `Cargo.toml`).
 
 | Zweck | Befehl |
 |---|---|
@@ -210,5 +218,5 @@ Das Rust-SDK kommt als Git-Tag (`v0.3.1`, siehe `Cargo.toml`).
 | Erwartete Datensätze neu schreiben, wenn sich die Erzeugung bewusst ändert | `make golden`, danach den Diff prüfen |
 | Lizenzen und Schwachstellen | `make deny` |
 | Benchmark | `make bench` |
-| Release-Archiv mit Lizenzhinweisen und `SHA256SUMS` | `make dist`; Release: Tag `v0.3.1` (Workflow `release.yml`, Windows auf eigenem Runner) |
+| Release-Archiv mit Lizenzhinweisen und `SHA256SUMS` | `make dist`; Release: Tag `v0.4.0` (Workflow `release.yml`, Windows auf eigenem Runner) |
 | Test gegen Runnel (Pipeline `faker.rows` → `core.to-result`) | `make runnel-test RUNNEL_BIN=../runnel/bin/runnel` |

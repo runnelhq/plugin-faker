@@ -22,6 +22,7 @@ pub struct ValueConfig {
 pub fn action() -> Action<ValueConfig> {
     Action::new("faker.value", "Fake value", "Returns one value of test data", run)
         .example("type: faker.value\nwith:\n  kind: iban\n  country: DE\n")
+        .external(false)
         .reference(
             Reference::new()
                 .output(OutputField::new("output", "any", "The value: a text, a number or true or false by its kind, null by nullRate"))

@@ -371,3 +371,45 @@ fn version_matches_plugin_yaml() {
         faker::VERSION
     );
 }
+
+/// Variables in options: the field stays in the output, and what is known is still checked.
+#[test]
+fn options_from_variables() {
+    let c = Client::start(&faker::plugin());
+    let init = |fields: serde_json::Value| {
+        let config = json!({"count": 1, "fields": fields});
+        c.init("faker.rows", config, &InitInput::default()).unwrap()
+    };
+    let res = init(json!([
+        {"name": "a", "kind": "integer", "min": 5000, "max": "${M}"},
+        {"name": "b", "kind": "decimal", "min": "${M}", "max": -1, "scale": "${S}"},
+        {"name": "c", "kind": "birthDate", "minAge": 90, "maxAge": "${M}"},
+        {"name": "d", "kind": "date", "from": "2035-01-01", "to": "${END}"},
+        {"name": "e", "kind": "pick", "values": "{{ params.VALUES }}", "weights": [1, 2]},
+        {"name": "f", "kind": "pick", "values": ["x", "${V}"], "weights": ["${W}", 0]},
+        {"name": "g", "kind": "boolean", "rate": "${R}", "nullRate": "${R}"},
+        {"name": "h", "kind": "lorem", "words": "${W}"},
+        {"name": "i", "kind": "iban", "country": "${C}"},
+    ]));
+    assert!(res.problems.is_empty(), "{:?}", res.problems);
+    let out = res.output.unwrap();
+    assert!(!out.open);
+    let names: String = out.fields.iter().map(|f| f.name.as_str()).collect();
+    assert_eq!(names, "abcdefghi");
+    // other mistakes are still found, at their place
+    let res = init(json!([
+        {"name": "a", "kind": "integer", "max": "${M}"},
+        {"name": "b", "kind": "integer", "min": 5, "max": 1},
+    ]));
+    assert_eq!(res.problems.len(), 1);
+    assert_eq!(res.problems[0].path, "fields[1].min");
+    // an entry or the whole list from an expression opens the output
+    for fields in [
+        json!("{{ params.FIELDS }}"),
+        json!(["${FIELD}", {"name": "x", "kind": "uuid"}]),
+    ] {
+        let res = init(fields);
+        assert!(res.problems.is_empty(), "{:?}", res.problems);
+        assert!(res.output.unwrap().open);
+    }
+}

@@ -30,6 +30,7 @@ pub fn transform() -> Transform<FillConfig> {
             "type: faker.fill\nwith:\n  consistent: true\n  seed: ${PSEUDONYM_SEED}\n  fields:\n    - { name: lastName, kind: lastName }\n    - { name: email, kind: email }\n",
         )
         .parallel()
+        .external(false)
         .init(init)
         .reference(
             Reference::new()
@@ -97,9 +98,10 @@ fn plan(c: &FillConfig, input: &[Field]) -> (Plan, Vec<Problem>, bool) {
     )
 }
 
-fn init(_ctx: &Context, input: &InitInput, c: FillConfig) -> InitResult {
+fn init(_ctx: &Context, input: &InitInput, mut c: FillConfig) -> InitResult {
+    c.fields = kinds::known(&c.fields, input);
     let (plan, mut problems, open) = plan(&c, &input.input.fields);
-    if c.consistent && c.seed.is_none() {
+    if c.consistent && c.seed.is_none() && !input.is_unresolved("seed") {
         problems.push(Problem::warning(
             "seed",
             "without seed, consistent uses seed 0: the replacements are the same everywhere and can be reversed by trying values",

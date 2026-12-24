@@ -3,7 +3,7 @@
 //! generation of a value.
 
 use fake::locales::{DE_DE, Data, EN};
-use runnel_plugin::{Config, Field, Problem, Value, types};
+use runnel_plugin::{Config, Field, InitInput, Problem, Value, types};
 use serde::Deserialize;
 
 use crate::data::{de, en};
@@ -178,6 +178,72 @@ pub fn field_type(kind: &str) -> Option<&'static str> {
         "boolean" => types::BOOL,
         _ => return None,
     })
+}
+
+/// The fields for the check in transform.init: options whose values are not known yet, and
+/// those only checked together with them (e.g. min with max), are left out, so that the
+/// check neither reports nor drops such a field. A list or an entry that is a variable as a
+/// whole becomes a field with a variable as kind, which opens the output.
+pub fn known(specs: &[FieldSpec], input: &InitInput) -> Vec<FieldSpec> {
+    let variable = |path: &str| FieldSpec {
+        name: format!("${{{path}}}"),
+        options: KindOptions {
+            kind: format!("${{{path}}}"),
+            ..Default::default()
+        },
+    };
+    if input.is_unresolved("fields") {
+        return vec![variable("fields")];
+    }
+    let mut specs = specs.to_vec();
+    for (i, spec) in specs.iter_mut().enumerate() {
+        let path = format!("fields[{i}]");
+        if input.is_unresolved(&path) {
+            *spec = variable(&path);
+            continue;
+        }
+        let unknown = |option: &str| {
+            let at = format!("{path}.{option}");
+            input
+                .unresolved
+                .iter()
+                .any(|p| p.strip_prefix(&at).is_some_and(|r| r.is_empty() || r.starts_with('[')))
+        };
+        let o = &mut spec.options;
+        if unknown("min") || unknown("max") {
+            (o.min, o.max) = (None, None);
+        }
+        if unknown("minAge") || unknown("maxAge") {
+            (o.min_age, o.max_age) = (None, None);
+        }
+        if matches!(o.kind.as_str(), "date" | "datetime") && (unknown("from") || unknown("to")) {
+            o.from.clear();
+            o.to.clear();
+        }
+        if input.is_unresolved(&format!("{path}.values")) {
+            o.values = vec![String::new()];
+            o.weights.clear();
+        }
+        if unknown("weights") {
+            o.weights.clear();
+        }
+        if unknown("country") {
+            o.country.clear();
+        }
+        if unknown("scale") {
+            o.scale = None;
+        }
+        if unknown("rate") {
+            o.rate = None;
+        }
+        if unknown("nullRate") {
+            o.null_rate = None;
+        }
+        if unknown("words") || unknown("sentences") {
+            (o.words, o.sentences) = (None, None);
+        }
+    }
+    specs
 }
 
 const MAX_SCALE: u32 = 9;

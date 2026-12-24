@@ -161,6 +161,7 @@ fn init_and_rejections() {
             open: false,
         },
         targets: vec![],
+        ..Default::default()
     };
     let config = json!({"consistent": true, "fields": [{"name": "id", "kind": "integer"}, {"name": "born", "kind": "birthDate"}]});
     let res = c.init("faker.fill", config, &input).unwrap();
@@ -185,6 +186,7 @@ fn init_and_rejections() {
             open: true,
         },
         targets: vec![],
+        ..Default::default()
     };
     let res = c
         .init(
@@ -211,4 +213,19 @@ fn init_and_rejections() {
         res.error.as_deref(),
         Some("fields[0].min: min (3) is greater than max (1)")
     );
+}
+
+/// The seed comes from a variable, as the README recommends: it is not missing.
+#[test]
+fn seed_from_a_variable_is_no_missing_seed() {
+    let c = Client::start(&faker::plugin());
+    for (seed, warned) in [
+        (json!("${PSEUDONYM_SEED}"), false),
+        (json!(7), false),
+        (json!(null), true),
+    ] {
+        let config = json!({"consistent": true, "seed": seed, "fields": [{"name": "id", "kind": "uuid"}]});
+        let res = c.init("faker.fill", config, &InitInput::default()).unwrap();
+        assert_eq!(!res.problems.is_empty(), warned, "{seed}: {:?}", res.problems);
+    }
 }

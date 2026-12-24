@@ -36,6 +36,7 @@ pub fn transform() -> Transform<RowsConfig> {
         .example(
             "type: faker.rows\nwith:\n  count: 1000\n  locale: de\n  seed: 42\n  fields:\n    - { name: id, kind: integer, min: 1, max: 99999 }\n    - { name: firstName, kind: firstName }\n    - { name: lastName, kind: lastName }\n    - { name: email, kind: email, from: \"firstName, lastName\" }\n    - { name: city, kind: city }\n",
         )
+        .external(false)
         .init(init)
         .reference(
             Reference::new()
@@ -76,7 +77,8 @@ pub fn check(c: &RowsConfig) -> (Vec<kinds::Compiled>, Vec<Problem>, Locale, boo
     (compiled, problems, locale, open)
 }
 
-fn init(_ctx: &Context, _input: &InitInput, c: RowsConfig) -> InitResult {
+fn init(_ctx: &Context, input: &InitInput, mut c: RowsConfig) -> InitResult {
+    c.fields = kinds::known(&c.fields, input);
     let (compiled, problems, _, open) = check(&c);
     let fields = compiled.iter().map(|f| Field::new(&f.name, f.type_)).collect();
     InitResult {
